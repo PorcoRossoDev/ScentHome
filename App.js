@@ -10,14 +10,12 @@ import { useEffect } from 'react';
 export default function App() {
 
   useEffect(() => {
-    // Ẩn navigation bar
-    NavigationBar.setVisibilityAsync('hidden'); // 'hidden' | 'visible' | 'immersive'
-    NavigationBar.setBehaviorAsync('overlay-swipe'); // chế độ overlay swipe
+    // Chỉ ẩn navigation bar nếu muốn, ở đây ta giữ nguyên để 3 nút hiển thị
+    // NavigationBar.setVisibilityAsync('visible'); 
+    NavigationBar.setBehaviorAsync('overlay-swipe'); // để nó nằm phía dưới app, không che nội dung
   }, []);
   
   return (
-    <>
-   <StatusBar translucent backgroundColor="bg-primary" style="dark" />
   <SafeAreaProvider>
     <SafeAreaView className="flex-1 bg-white">
     <NavigationContainer>
@@ -25,6 +23,5 @@ export default function App() {
     </NavigationContainer>
     </SafeAreaView>
   </SafeAreaProvider>
-</>
   );
 }
